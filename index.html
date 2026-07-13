@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Vijayaragavan & Abinayasri Thirumana Vizha</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tiro+Tamil:ital@0;1&family=Cinzel:wght@400;600;700&family=Playfair+Display:ital,wght@0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:    #0a1628;
+      --royal:   #1a3a6e;
+      --blue:    #2355a0;
+      --light-blue: #3a6fc4;
+      --gold:    #c8960c;
+      --gold2:   #f0c040;
+      --gold3:   #ffd700;
+      --cream:   #fdf8ee;
+      --ivory:   #fffdf5;
+      --dark:    #060e1e;
+      --saffron: #e07b1a;
+      --maroon:  #8b1a1a;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--dark);
+      font-family: 'Lato', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* ══ ANIMATED KOLAM BAR ══ */
+    .kolam-bar {
+      width: 100%;
+      height: 14px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--navy)  0px,  var(--navy)  20px,
+        var(--gold)  20px, var(--gold)  40px,
+        var(--royal) 40px, var(--royal) 60px,
+        var(--gold)  60px, var(--gold)  80px
+      );
+      background-size: 80px 100%;
+      animation: slideBar 2s linear infinite;
+    }
+    @keyframes slideBar {
+      from { background-position: 0 0; }
+      to   { background-position: 80px 0; }
+    }
+
+    /* ══ PETALS ══ */
+    .petals-canvas {
+      position: fixed; inset: 0;
+      pointer-events: none; z-index: 0; overflow: hidden;
+    }
+    .petal {
+      position: absolute; top: -60px;
+      animation: petalFall linear infinite;
+      opacity: 0; user-select: none;
+    }
+    @keyframes petalFall {
+      0%   { transform: translateY(0) rotate(0deg);   opacity: 0; }
+      8%   { opacity: 0.85; }
+      92%  { opacity: 0.5; }
+      100% { transform: translateY(110vh) rotate(540deg) translateX(60px); opacity: 0; }
+    }
+
+    /* ══ HERO ══ */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      background: var(--navy);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 90px 24px;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    /* layered background */
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 70% 60% at 20% 30%, rgba(35,85,160,0.6) 0%, transparent 55%),
+        radial-gradient(ellipse 60% 50% at 80% 70%, rgba(26,58,110,0.7) 0%, transparent 55%),
+        radial-gradient(ellipse 40% 40% at 50% 50%, rgba(200,150,12,0.08) 0%, transparent 60%);
+      pointer-events: none;
+      animation: bgShift 8s ease-in-out infinite alternate;
+    }
+    @keyframes bgShift {
+      from { opacity: 0.8; }
+      to   { opacity: 1; }
+    }
+
+    /* gold geometric pattern overlay */
+    .hero-pattern {
+      position: absolute; inset: 0;
+      background-image:
+        repeating-linear-gradient(0deg,   transparent, transparent 59px, rgba(200,150,12,0.06) 60px),
+        repeating-linear-gradient(90deg,  transparent, transparent 59px, rgba(200,150,12,0.06) 60px);
+      pointer-events: none;
+    }
+
+    /* double border frame */
+    .hero-frame-outer {
+      position: absolute; inset: 20px;
+      border: 2px solid rgba(200,150,12,0.5);
+      pointer-events: none;
+      animation: drawFrame 2.5s ease forwards;
+      clip-path: inset(0 100% 0 0);
+    }
+    .hero-frame-inner {
+      position: absolute; inset: 30px;
+      border: 1px solid rgba(200,150,12,0.25);
+      pointer-events: none;
+      animation: drawFrame 2.5s ease forwards 0.4s;
+      clip-path: inset(0 100% 0 0);
+    }
+    @keyframes drawFrame {
+      from { clip-path: inset(0 100% 0 0); }
+      to   { clip-path: inset(0 0% 0 0); }
+    }
+
+    /* corner ornaments */
+    .corner {
+      position: absolute; width: 70px; height: 70px;
+      pointer-events: none; opacity: 0;
+    }
+    .corner svg { width: 100%; height: 100%; }
+    .corner.tl { top:20px;    left:20px;  animation: cIn  0.7s ease forwards 2.2s; }
+    .corner.tr { top:20px;    right:20px; animation: cInR 0.7s ease forwards 2.4s; }
+    .corner.bl { bottom:20px; left:20px;  animation: cInB 0.7s ease forwards 2.6s; }
+    .corner.br { bottom:20px; right:20px; animation: cInBR 0.7s ease forwards 2.8s; }
+    @keyframes cIn   { from{opacity:0;transform:scale(0.2) rotate(-45deg);}  to{opacity:1;transform:scale(1) rotate(0deg);} }
+    @keyframes cInR  { from{opacity:0;transform:scaleX(-1) scale(0.2);}       to{opacity:1;transform:scaleX(-1) scale(1);} }
+    @keyframes cInB  { from{opacity:0;transform:scaleY(-1) scale(0.2);}       to{opacity:1;transform:scaleY(-1) scale(1);} }
+    @keyframes cInBR { from{opacity:0;transform:scale(-1,-1) scale(0.2);}     to{opacity:1;transform:scale(-1,-1);} }
+
+    /* sparkles */
+    .sparkle {
+      position: absolute; border-radius: 50%;
+      background: var(--gold2); pointer-events: none;
+      animation: sparkleAnim ease-in-out infinite;
+    }
+    @keyframes sparkleAnim {
+      0%,100% { transform: scale(0); opacity: 0; }
+      50%      { transform: scale(1); opacity: 1; }
+    }
+
+    /* hero content */
+    .hero-om {
+      font-size: 56px; margin-bottom: 12px; position: relative;
+      opacity: 0;
+      animation: zoomSpin 1.2s cubic-bezier(0.34,1.56,0.64,1) forwards 0.4s, omGlow 3s ease-in-out 2s infinite;
+    }
+    @keyframes zoomSpin {
+      from { opacity:0; transform:scale(0.2) rotate(-180deg); }
+      to   { opacity:1; transform:scale(1) rotate(0deg); }
+    }
+    @keyframes omGlow {
+      0%,100% { filter: drop-shadow(0 0 8px rgba(200,150,12,0.4)); }
+      50%      { filter: drop-shadow(0 0 28px rgba(240,192,64,1)); }
+    }
+
+    .hero-blessing {
+      font-family: 'Tiro Tamil', serif; font-size: 14px;
+      color: var(--gold2); letter-spacing: 3px;
+      margin-bottom: 24px; position: relative;
+      opacity: 0; animation: fadeUp 0.9s ease forwards 0.9s;
+    }
+
+    .hero-divider {
+      display: flex; align-items: center; gap: 16px;
+      margin: 0 auto 22px; overflow: hidden;
+      width: 0; animation: expandW 1s ease forwards 1.2s; position: relative;
+    }
+    @keyframes expandW {
+      from { width:0; opacity:0; }
+      to   { width:320px; opacity:1; }
+    }
+    .hline { flex:1; height:1px; background:linear-gradient(90deg, transparent, var(--gold), transparent); }
+    .lotus { color:var(--gold2); font-size:22px; flex-shrink:0; animation: spin360 10s linear infinite 2.5s; }
+    @keyframes spin360 {
+      0%,100% { transform:rotate(0deg) scale(1); }
+      50%      { transform:rotate(180deg) scale(1.4); }
+    }
+
+    .hero-invite {
+      font-size: 10px; letter-spacing: 6px; text-transform: uppercase;
+      color: rgba(240,192,64,0.65); margin-bottom: 16px; position: relative;
+      opacity: 0; animation: fadeUp 0.8s ease forwards 1.4s;
+    }
+
+    .hero-names {
+      font-family: 'Cinzel', serif; font-weight: 700;
+      font-size: clamp(22px, 5vw, 58px);
+      line-height: 1.1;
+      color: var(--gold2); position: relative;
+      opacity: 0; animation: namesIn 1.3s cubic-bezier(0.22,1,0.36,1) forwards 1.6s;
+      text-shadow: 0 0 60px rgba(200,150,12,0.3), 0 4px 20px rgba(0,0,0,0.5);
+      word-break: break-word;
+      max-width: 100%;
+      padding: 0 12px;
+    }
+    @keyframes namesIn {
+      from { opacity:0; transform:translateY(50px) scaleX(0.75); }
+      to   { opacity:1; transform:none; }
+    }
+    /* shimmer disabled for long names */
+    .hero-names::after { display: none; }
+    .hero-names .weds {
+      display: block; font-size: 0.3em; color: rgba(253,248,238,0.7);
+      font-weight: 400; letter-spacing: 14px; text-transform: uppercase;
+      margin: 12px 0; font-family: 'Lato', sans-serif; text-shadow: none;
+    }
+
+    .hero-tamil {
+      font-family: 'Tiro Tamil', serif;
+      font-size: clamp(16px, 3vw, 30px);
+      color: rgba(240,192,64,0.65); margin-top: 16px; position: relative;
+      opacity: 0; animation: fadeUp 1s ease forwards 2.2s;
+    }
+
+    .hero-date-box {
+      margin-top: 36px; position: relative;
+      border: 1px solid rgba(200,150,12,0.5);
+      padding: 22px 52px;
+      opacity: 0; animation: fadeUp 1s ease forwards 2.5s;
+      background: rgba(26,58,110,0.4);
+    }
+    .hero-date-box::before {
+      content: '✦'; position: absolute;
+      top: -12px; left: 50%; transform: translateX(-50%);
+      background: var(--navy); padding: 0 14px;
+      color: var(--gold); font-size: 15px;
+    }
+    .hero-date-box::after {
+      content: '✦'; position: absolute;
+      bottom: -12px; left: 50%; transform: translateX(-50%);
+      background: var(--navy); padding: 0 14px;
+      color: var(--gold); font-size: 15px;
+    }
+    .hero-date {
+      font-family: 'Cinzel', serif; font-size: clamp(15px, 2.5vw, 22px);
+      color: var(--ivory); letter-spacing: 3px;
+    }
+    .hero-date-tamil {
+      font-family: 'Tiro Tamil', serif; font-size: 13px;
+      color: rgba(240,192,64,0.6); margin-top: 7px;
+    }
+
+    .hero-cta {
+      margin-top: 44px; display: flex; gap: 18px; flex-wrap: wrap;
+      justify-content: center; position: relative;
+      opacity: 0; animation: fadeUp 1s ease forwards 2.9s;
+    }
+
+    .btn {
+      font-family: 'Lato', sans-serif; font-weight: 700;
+      font-size: 10px; letter-spacing: 4px; text-transform: uppercase;
+      padding: 15px 38px; border: 2px solid; cursor: pointer;
+      text-decoration: none; transition: all 0.4s ease;
+      display: inline-block; position: relative; overflow: hidden;
+    }
+    .btn::before {
+      content: ''; position: absolute; inset: 0;
+      background: rgba(255,255,255,0.12);
+      transform: translateX(-110%) skewX(-15deg);
+      transition: transform 0.5s ease;
+    }
+    .btn:hover::before { transform: translateX(110%) skewX(-15deg); }
+    .btn-gold  { background: var(--gold); color: var(--navy); border-color: var(--gold); }
+    .btn-gold:hover  { background: var(--gold2); border-color: var(--gold2); transform:translateY(-3px); box-shadow:0 10px 28px rgba(200,150,12,0.5); }
+    .btn-outline { background: transparent; color: var(--gold2); border-color: rgba(200,150,12,0.55); }
+    .btn-outline:hover { border-color: var(--gold2); transform:translateY(-3px); box-shadow:0 6px 20px rgba(200,150,12,0.2); }
+
+    @keyframes fadeUp {
+      from { opacity:0; transform:translateY(22px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+
+    /* ══ SCROLL REVEAL ══ */
+    .reveal       { opacity:0; transform:translateY(40px);  transition:opacity 0.9s ease, transform 0.9s ease; }
+    .reveal-left  { opacity:0; transform:translateX(-55px); transition:opacity 0.9s ease, transform 0.9s ease; }
+    .reveal-right { opacity:0; transform:translateX(55px);  transition:opacity 0.9s ease, transform 0.9s ease; }
+    .reveal.visible, .reveal-left.visible, .reveal-right.visible { opacity:1; transform:none; }
+
+    .stagger > * { opacity:0; transform:translateY(32px); transition:opacity 0.7s ease, transform 0.7s ease; }
+    .stagger.visible > *:nth-child(1){ opacity:1;transform:none;transition-delay:0s; }
+    .stagger.visible > *:nth-child(2){ opacity:1;transform:none;transition-delay:0.18s; }
+    .stagger.visible > *:nth-child(3){ opacity:1;transform:none;transition-delay:0.36s; }
+    .stagger.visible > *:nth-child(4){ opacity:1;transform:none;transition-delay:0.54s; }
+
+    /* ══ KOLAM DIVIDER ══ */
+    .kolam-divider {
+      width: 100%; text-align: center; padding: 16px 0;
+      background: var(--navy); font-size: 20px;
+      letter-spacing: 10px; color: var(--gold); overflow: hidden;
+    }
+    .kolam-divider span {
+      display: inline-block;
+      animation: floatDiv 3s ease-in-out infinite;
+    }
+    @keyframes floatDiv {
+      0%,100% { transform:translateY(0); }
+      50%      { transform:translateY(-5px); }
+    }
+
+    /* ══ SECTION ══ */
+    .section { padding: 90px 24px; max-width: 980px; margin: 0 auto; }
+    .section-head { text-align: center; margin-bottom: 60px; }
+
+    .section-label {
+      font-size: 10px; letter-spacing: 6px; text-transform: uppercase;
+      color: var(--saffron); display: block; margin-bottom: 14px;
+    }
+    .section-title {
+      font-family: 'Cinzel', serif; font-weight: 700;
+      font-size: clamp(28px, 5vw, 48px);
+      color: var(--royal); line-height: 1.15;
+    }
+    .section-title-tamil {
+      font-family: 'Tiro Tamil', serif; font-size: clamp(14px, 2.5vw, 22px);
+      color: var(--blue); margin-top: 9px; opacity: 0.75;
+    }
+    .gold-rule {
+      display: flex; align-items: center; gap: 16px;
+      margin: 20px auto 0; max-width: 280px;
+    }
+    .gr-line { flex:1; height:2px; background:linear-gradient(90deg, transparent, var(--gold), transparent); }
+    .gr-diamond {
+      width:10px; height:10px; background:var(--gold);
+      transform:rotate(45deg); flex-shrink:0;
+      animation: dSpin 5s linear infinite;
+    }
+    @keyframes dSpin { from{transform:rotate(45deg);} to{transform:rotate(405deg);} }
+
+    /* ══ EVENTS ══ */
+    .events-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 4px;
+    }
+
+    .event-card {
+      position: relative; padding: 48px 30px;
+      overflow: hidden; text-align: center;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+    .event-card:hover { transform:translateY(-8px) scale(1.02); z-index:2; box-shadow:0 24px 60px rgba(0,0,0,0.35); }
+
+    .event-card::before {
+      content:''; position:absolute; top:50%; left:50%;
+      width:0; height:0; border-radius:50%;
+      background:rgba(255,255,255,0.07);
+      transform:translate(-50%,-50%);
+      transition:width 0.7s ease, height 0.7s ease;
+    }
+    .event-card:hover::before { width:340px; height:340px; }
+
+    .event-card::after {
+      content:''; position:absolute; bottom:-35px; right:-35px;
+      width:100px; height:100px; border-radius:50%;
+      border:1px solid rgba(255,255,255,0.1);
+      animation:ringPulse 3.5s ease-in-out infinite;
+    }
+    @keyframes ringPulse {
+      0%,100% { transform:scale(1); opacity:0.4; }
+      50%      { transform:scale(1.4); opacity:0.1; }
+    }
+
+    .event-card.mehendi   { background:linear-gradient(135deg, #0d4a2a, #1a6b3a); color:var(--ivory); }
+    .event-card.haldi     { background:linear-gradient(135deg, #9a6800, #c88a00); color:var(--dark); }
+    .event-card.wedding   { background:linear-gradient(135deg, var(--navy), var(--royal)); color:var(--ivory); }
+    .event-card.reception { background:linear-gradient(135deg, #1a0a30, #2a1060); color:var(--ivory); }
+
+    /* gold top accent bar */
+    .event-card .accent-bar {
+      position:absolute; top:0; left:0; right:0; height:3px;
+      background:linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .event-icon {
+      font-size:40px; margin-bottom:16px; display:block;
+      animation:iconFloat 4s ease-in-out infinite;
+    }
+    .event-card:nth-child(2) .event-icon { animation-delay:0.6s; }
+    .event-card:nth-child(3) .event-icon { animation-delay:1.2s; }
+    .event-card:nth-child(4) .event-icon { animation-delay:1.8s; }
+    @keyframes iconFloat {
+      0%,100% { transform:translateY(0); }
+      50%      { transform:translateY(-8px); }
+    }
+
+    .event-tag  { font-size:9px; letter-spacing:4px; text-transform:uppercase; opacity:0.6; margin-bottom:12px; display:block; }
+    .event-name { font-family:'Cinzel',serif; font-size:21px; font-weight:700; margin-bottom:6px; }
+    .event-name-tamil { font-family:'Tiro Tamil',serif; font-size:13px; opacity:0.7; margin-bottom:16px; display:block; }
+    .event-time { font-size:13px; letter-spacing:1px; opacity:0.85; line-height:2; }
+
+    /* ══ VENUE ══ */
+    .venue-section {
+      background: var(--ivory);
+      border-top: 4px solid var(--gold);
+      border-bottom: 4px solid var(--gold);
+      padding: 90px 24px; position:relative; overflow:hidden;
+    }
+    .venue-section::before {
+      content:''; position:absolute; inset:0;
+      background:
+        radial-gradient(ellipse 50% 80% at 0% 50%, rgba(26,58,110,0.06) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 80% at 100% 50%, rgba(26,58,110,0.04) 0%, transparent 60%);
+      pointer-events:none;
+    }
+
+    .venue-inner {
+      max-width: 980px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 64px; align-items: center; position:relative;
+    }
+
+    .venue-text .big {
+      font-family:'Cinzel',serif; font-size:clamp(26px,5vw,46px);
+      font-weight:700; color:var(--royal); line-height:1.1; margin-bottom:10px;
+    }
+    .venue-text .tamil-name { font-family:'Tiro Tamil',serif; font-size:20px; color:var(--blue); margin-bottom:22px; opacity:0.8; }
+    .venue-text p { font-size:15px; line-height:1.9; color:#2a3a60; margin-bottom:10px; }
+
+    /* map card */
+    .map-card-link { text-decoration:none; display:block; }
+    .map-card {
+      position:relative; width:100%; aspect-ratio:4/3;
+      background:linear-gradient(145deg, var(--navy), var(--royal));
+      border:2px solid rgba(200,150,12,0.55);
+      overflow:hidden; cursor:pointer;
+      box-shadow:0 12px 40px rgba(10,22,40,0.35);
+      transition:transform 0.4s ease, box-shadow 0.4s ease;
+      display:flex; flex-direction:column;
+      align-items:center; justify-content:center;
+    }
+    .map-card:hover { transform:translateY(-5px); box-shadow:0 24px 60px rgba(10,22,40,0.5); }
+
+    .map-card::before {
+      content:''; position:absolute; inset:0;
+      background:
+        repeating-linear-gradient(45deg, rgba(200,150,12,0.04) 0px, rgba(200,150,12,0.04) 1px, transparent 1px, transparent 28px);
+    }
+    .map-card::after {
+      content:''; position:absolute; inset:12px;
+      border:1px solid rgba(200,150,12,0.22);
+      animation:borderPulse 4s ease-in-out infinite;
+    }
+    @keyframes borderPulse {
+      0%,100% { opacity:0.3; transform:scale(1); }
+      50%      { opacity:0.9; transform:scale(0.97); }
+    }
+
+    .map-pin-wrap { position:relative; margin-bottom:18px; }
+    .map-pin-icon {
+      font-size:54px; display:block;
+      animation:pinBounce 2.2s ease-in-out infinite;
+      filter:drop-shadow(0 8px 18px rgba(0,0,0,0.5));
+    }
+    @keyframes pinBounce {
+      0%,100% { transform:translateY(0); }
+      50%      { transform:translateY(-12px); }
+    }
+    .map-pin-shadow {
+      width:32px; height:9px; background:rgba(0,0,0,0.4);
+      border-radius:50%; margin:0 auto;
+      animation:shadowPulse 2.2s ease-in-out infinite;
+    }
+    @keyframes shadowPulse {
+      0%,100% { transform:scaleX(1); opacity:0.4; }
+      50%      { transform:scaleX(0.5); opacity:0.15; }
+    }
+
+    .map-venue-name {
+      font-family:'Cinzel',serif; font-size:clamp(12px,1.8vw,16px);
+      font-weight:700; color:var(--gold2); text-align:center;
+      padding:0 28px; line-height:1.5; position:relative;
+    }
+    .map-venue-tamil {
+      font-family:'Tiro Tamil',serif; font-size:13px;
+      color:rgba(240,192,64,0.55); margin-top:6px;
+      text-align:center; position:relative;
+    }
+    .map-divider { width:52px; height:2px; background:rgba(200,150,12,0.45); margin:14px auto; position:relative; }
+    .map-location {
+      font-size:10px; letter-spacing:4px; text-transform:uppercase;
+      color:rgba(240,192,64,0.5); position:relative;
+    }
+    .map-open-btn {
+      margin-top:22px;
+      background:var(--gold); color:var(--navy);
+      font-family:'Lato',sans-serif; font-size:10px; font-weight:700;
+      letter-spacing:3px; text-transform:uppercase;
+      padding:10px 30px; position:relative;
+      transition:background 0.3s, transform 0.3s;
+    }
+    .map-card:hover .map-open-btn { background:var(--gold2); transform:scale(1.06); }
+
+    /* ══ COUNTDOWN ══ */
+    .countdown-section {
+      background:linear-gradient(160deg, var(--navy) 0%, var(--royal) 100%);
+      padding:90px 24px; text-align:center; position:relative; overflow:hidden;
+    }
+    .countdown-section::before {
+      content:''; position:absolute; inset:0;
+      background:
+        radial-gradient(circle at 10% 50%, rgba(200,150,12,0.14) 0%, transparent 40%),
+        radial-gradient(circle at 90% 50%, rgba(200,150,12,0.10) 0%, transparent 40%);
+      animation:bgShift 6s ease-in-out infinite alternate;
+    }
+    /* decorative large circles */
+    .countdown-section::after {
+      content:''; position:absolute;
+      top:50%; left:50%; transform:translate(-50%,-50%);
+      width:600px; height:600px; border-radius:50%;
+      border:1px solid rgba(200,150,12,0.08);
+      pointer-events:none;
+    }
+
+    .countdown-section .section-title { color:var(--gold2); position:relative; }
+    .countdown-section .section-label { color:rgba(240,192,64,0.65); position:relative; }
+
+    .countdown-grid {
+      display:flex; justify-content:center;
+      flex-wrap:wrap; margin-top:52px; position:relative; gap:0;
+    }
+
+    .count-unit {
+      padding:36px 44px;
+      border-right:1px solid rgba(200,150,12,0.25);
+      min-width:140px; position:relative;
+    }
+    .count-unit:last-child { border-right:none; }
+    .count-unit::before {
+      content:''; position:absolute;
+      bottom:0; left:50%; transform:translateX(-50%);
+      width:0; height:2px; background:var(--gold);
+      transition:width 0.5s ease;
+    }
+    .count-unit:hover::before { width:80%; }
+
+    .count-num {
+      font-family:'Cinzel',serif;
+      font-size:clamp(48px, 8vw, 84px);
+      font-weight:700; color:var(--gold2);
+      display:block; line-height:1;
+      transition:color 0.2s ease;
+    }
+    .count-num.flip { animation:numFlip 0.45s cubic-bezier(0.34,1.56,0.64,1); }
+    @keyframes numFlip {
+      0%   { transform:scaleY(1.4) translateY(-6px); color:#fff; }
+      100% { transform:scaleY(1) translateY(0); color:var(--gold2); }
+    }
+    .count-label {
+      font-size:10px; letter-spacing:4px; text-transform:uppercase;
+      color:rgba(240,192,64,0.5); display:block; margin-top:10px;
+    }
+
+    /* ══ FAMILY ══ */
+    .family-section { padding:90px 24px; background:var(--cream); }
+    .family-inner { max-width:980px; margin:0 auto; }
+
+    .family-grid {
+      display:grid; grid-template-columns:1fr 1fr;
+      gap:4px; margin-top:60px;
+    }
+
+    .family-card {
+      background:var(--ivory); padding:56px 40px;
+      border-top:5px solid; text-align:center;
+      position:relative; overflow:hidden;
+      transition:transform 0.4s ease, box-shadow 0.4s ease;
+    }
+    .family-card:hover { transform:translateY(-6px); box-shadow:0 20px 50px rgba(26,58,110,0.15); }
+    .family-card.bride { border-color:var(--gold); }
+    .family-card.groom { border-color:var(--royal); }
+
+    /* shimmer */
+    .family-card::before {
+      content:''; position:absolute; top:0; left:-100%;
+      width:60%; height:100%;
+      background:linear-gradient(90deg, transparent, rgba(200,150,12,0.07), transparent);
+      transition:left 0.7s ease;
+    }
+    .family-card:hover::before { left:150%; }
+
+    /* background pattern */
+    .family-card::after {
+      content:''; position:absolute; inset:0;
+      background:
+        radial-gradient(ellipse 80% 80% at 50% 110%, rgba(26,58,110,0.05) 0%, transparent 60%);
+      pointer-events:none;
+    }
+
+    .role-tag { font-size:10px; letter-spacing:5px; text-transform:uppercase; color:var(--saffron); margin-bottom:18px; display:block; }
+    .person-name { font-family:'Cinzel',serif; font-size:clamp(26px,4.5vw,40px); font-weight:700; color:var(--royal); margin-bottom:7px; position:relative; }
+    .person-tamil { font-family:'Tiro Tamil',serif; font-size:20px; color:var(--blue); opacity:0.7; margin-bottom:22px; display:block; position:relative; }
+    .parents-label { font-size:10px; letter-spacing:3px; text-transform:uppercase; color:#7080a0; margin-bottom:10px; display:block; position:relative; }
+    .parents-names { font-size:15px; color:#2a3a60; line-height:2.3; position:relative; }
+
+    /* ══ FOOTER ══ */
+    footer {
+      background:linear-gradient(180deg, var(--navy) 0%, #060e1e 100%);
+      padding:64px 24px 36px; text-align:center; position:relative; overflow:hidden;
+    }
+    footer::before {
+      content:''; position:absolute; inset:0;
+      background:radial-gradient(ellipse 60% 50% at 50% 0%, rgba(200,150,12,0.12) 0%, transparent 60%);
+      pointer-events:none;
+    }
+
+    .footer-om { font-size:40px; margin-bottom:18px; display:block; animation:omGlow 3s ease-in-out infinite; position:relative; }
+    .footer-names { font-family:'Cinzel',serif; font-size:30px; font-weight:700; color:var(--gold2); margin-bottom:7px; position:relative; }
+    .footer-tamil { font-family:'Tiro Tamil',serif; font-size:18px; color:rgba(240,192,64,0.6); margin-bottom:18px; position:relative; }
+    .footer-date { font-size:11px; letter-spacing:5px; text-transform:uppercase; color:rgba(240,192,64,0.45); margin-bottom:32px; position:relative; }
+    .footer-flowers {
+      font-size:24px; letter-spacing:10px; color:var(--gold); margin-bottom:28px; position:relative;
+      animation:flowerWave 3s ease-in-out infinite;
+    }
+    @keyframes flowerWave {
+      0%,100% { letter-spacing:10px; opacity:0.8; }
+      50%      { letter-spacing:18px; opacity:1; }
+    }
+    .footer-bottom {
+      border-top:1px solid rgba(200,150,12,0.18); padding-top:24px;
+      font-size:12px; color:rgba(240,192,64,0.28); letter-spacing:2px; position:relative;
+    }
+
+    /* ══ RESPONSIVE ══ */
+    @media (max-width:640px) {
+      .venue-inner  { grid-template-columns:1fr; gap:36px; }
+      .family-grid  { grid-template-columns:1fr; }
+      .count-unit   { padding:26px 20px; min-width:90px; }
+      .hero-frame-outer { inset:12px; }
+      .hero-frame-inner { inset:20px; }
+      .corner       { width:44px; height:44px; }
+      .hero-date-box{ padding:18px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- petals -->
+<div class="petals-canvas" id="petals"></div>
+
+<div class="kolam-bar"></div>
+
+<!-- ══ HERO ══ -->
+<div class="hero">
+  <div class="hero-pattern"></div>
+  <div class="hero-frame-outer"></div>
+  <div class="hero-frame-inner"></div>
+
+  <!-- corners -->
+  <div class="corner tl"><svg viewBox="0 0 70 70" fill="none"><path d="M3 3 L40 3 L3 40 Z" fill="rgba(200,150,12,0.2)"/><line x1="3" y1="3" x2="28" y2="3" stroke="#f0c040" stroke-width="2"/><line x1="3" y1="3" x2="3" y2="28" stroke="#f0c040" stroke-width="2"/><circle cx="16" cy="16" r="6" fill="none" stroke="#c8960c" stroke-width="1.5"/><circle cx="16" cy="16" r="2.5" fill="#f0c040"/><circle cx="5" cy="5" r="2" fill="#f0c040" opacity="0.7"/></svg></div>
+  <div class="corner tr"><svg viewBox="0 0 70 70" fill="none"><path d="M3 3 L40 3 L3 40 Z" fill="rgba(200,150,12,0.2)"/><line x1="3" y1="3" x2="28" y2="3" stroke="#f0c040" stroke-width="2"/><line x1="3" y1="3" x2="3" y2="28" stroke="#f0c040" stroke-width="2"/><circle cx="16" cy="16" r="6" fill="none" stroke="#c8960c" stroke-width="1.5"/><circle cx="16" cy="16" r="2.5" fill="#f0c040"/><circle cx="5" cy="5" r="2" fill="#f0c040" opacity="0.7"/></svg></div>
+  <div class="corner bl"><svg viewBox="0 0 70 70" fill="none"><path d="M3 3 L40 3 L3 40 Z" fill="rgba(200,150,12,0.2)"/><line x1="3" y1="3" x2="28" y2="3" stroke="#f0c040" stroke-width="2"/><line x1="3" y1="3" x2="3" y2="28" stroke="#f0c040" stroke-width="2"/><circle cx="16" cy="16" r="6" fill="none" stroke="#c8960c" stroke-width="1.5"/><circle cx="16" cy="16" r="2.5" fill="#f0c040"/><circle cx="5" cy="5" r="2" fill="#f0c040" opacity="0.7"/></svg></div>
+  <div class="corner br"><svg viewBox="0 0 70 70" fill="none"><path d="M3 3 L40 3 L3 40 Z" fill="rgba(200,150,12,0.2)"/><line x1="3" y1="3" x2="28" y2="3" stroke="#f0c040" stroke-width="2"/><line x1="3" y1="3" x2="3" y2="28" stroke="#f0c040" stroke-width="2"/><circle cx="16" cy="16" r="6" fill="none" stroke="#c8960c" stroke-width="1.5"/><circle cx="16" cy="16" r="2.5" fill="#f0c040"/><circle cx="5" cy="5" r="2" fill="#f0c040" opacity="0.7"/></svg></div>
+
+  <!-- sparkles -->
+  <div class="sparkle" style="top:14%;left:10%;width:5px;height:5px;animation-duration:2.1s;animation-delay:0.3s;"></div>
+  <div class="sparkle" style="top:75%;left:90%;width:4px;height:4px;animation-duration:1.9s;animation-delay:1.1s;"></div>
+  <div class="sparkle" style="top:28%;left:86%;width:3px;height:3px;animation-duration:2.5s;animation-delay:0.7s;"></div>
+  <div class="sparkle" style="top:82%;left:12%;width:4px;height:4px;animation-duration:2.2s;animation-delay:1.5s;"></div>
+  <div class="sparkle" style="top:50%;left:4%;width:5px;height:5px;animation-duration:1.8s;animation-delay:0.5s;"></div>
+  <div class="sparkle" style="top:40%;left:96%;width:3px;height:3px;animation-duration:2.8s;animation-delay:0.9s;"></div>
+
+  <div class="hero-om">🕉</div>
+  <p class="hero-blessing">Sri Ellammal Thunai · Sri Srinivasa Perumal Thunai</p>
+
+  <div class="hero-divider">
+    <div class="hline"></div>
+    <span class="lotus">🪷</span>
+    <div class="hline"></div>
+  </div>
+
+  <p class="hero-invite">You are cordially invited to the wedding of</p>
+
+  <h1 class="hero-names" data-text="Vijayaragavan weds Abinayasri">
+    Vijayaragavan
+    <span class="weds">weds</span>
+    Abinayasri
+  </h1>
+
+  <p class="hero-tamil">விஜயராகவன் & அபிநயாஸ்ரீ திருமண விழா</p>
+
+  <div class="hero-date-box">
+    <p class="hero-date">May 29th, 2026 &nbsp;·&nbsp; Eriyur, Tamil Nadu</p>
+    <p class="hero-date-tamil">வைகாசி மாதம் · பிரம்ம முஹூர்தம் · 9:00 மணி</p>
+  </div>
+
+  <div class="hero-cta">
+    <a href="#events" class="btn btn-gold">View Programme</a>
+    <a href="#venue"  class="btn btn-outline">Venue &amp; Map</a>
+  </div>
+</div>
+
+<div class="kolam-divider"><span>꩜ &nbsp; 🪷 &nbsp; ꩜ &nbsp; 🌸 &nbsp; ꩜ &nbsp; 🪷 &nbsp; ꩜ &nbsp; 🌸 &nbsp; ꩜</span></div>
+
+<!-- ══ EVENTS ══ -->
+<div id="events" class="section reveal">
+  <div class="section-head">
+    <span class="section-label">Wedding Programme</span>
+    <h2 class="section-title">Celebrations &amp; Events</h2>
+    <p class="section-title-tamil">திருமண நிகழ்ச்சிகள்</p>
+    <div class="gold-rule"><div class="gr-line"></div><div class="gr-diamond"></div><div class="gr-line"></div></div>
+  </div>
+  <div class="events-grid stagger">
+    <div class="event-card mehendi">
+      <div class="accent-bar"></div>
+      <span class="event-icon">🏡</span>
+      <span class="event-tag">Day 1 · May 28</span>
+      <div class="event-name">Family Gathering</div>
+      <span class="event-name-tamil">குடும்ப கூட்டம்</span>
+      <p class="event-time">7:00 PM onwards<br>Ponnapakavundar Thirumana Mandapam</p>
+    </div>
+    <div class="event-card haldi">
+      <div class="accent-bar"></div>
+      <span class="event-icon">🌼</span>
+      <span class="event-tag">Day 1 · May 28</span>
+      <div class="event-name">Nalangu</div>
+      <span class="event-name-tamil">நலங்கு விழா</span>
+      <p class="event-time">11:00 PM<br>Ponnapakavundar Thirumana Mandapam</p>
+    </div>
+    <div class="event-card wedding">
+      <div class="accent-bar"></div>
+      <span class="event-icon">🔥</span>
+      <span class="event-tag">Day 2 · May 29</span>
+      <div class="event-name">Thirumana Vizha</div>
+      <span class="event-name-tamil">திருமண விழா</span>
+      <p class="event-time">Muhurtham: 9:00 AM<br>Ponnapakavundar Thirumana Mandapam</p>
+    </div>
+    <div class="event-card reception">
+      <div class="accent-bar"></div>
+      <span class="event-icon">🎉</span>
+      <span class="event-tag">Day 2 · May 29</span>
+      <div class="event-name">Reception</div>
+      <span class="event-name-tamil">வரவேற்பு விழா</span>
+      <p class="event-time">9:40 AM onwards<br>Ponnapakavundar Thirumana Mandapam</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══ VENUE ══ -->
+<div id="venue" class="venue-section">
+  <div class="venue-inner">
+    <div class="reveal-left">
+      <span class="section-label">Venue</span>
+      <div class="big">Ponnapakavundar<br>Thirumana Mandapam</div>
+      <div class="tamil-name">பொன்னபகவுண்டர் திருமண மண்டபம்</div>
+      <p>📍 Eriyur, Tamil Nadu</p>
+      <p style="margin-top:18px;font-size:13px;color:#3a5080;line-height:1.9;">
+        Traditional wedding hall in Eriyur.<br>
+        Easily accessible by road.
+      </p>
+      <a href="https://maps.app.goo.gl/sfZZNBpVbebcGFMU7?g_st=ac" target="_blank" class="btn btn-gold" style="margin-top:30px;">Get Directions</a>
+    </div>
+    <div class="reveal-right">
+      <a href="https://maps.app.goo.gl/sfZZNBpVbebcGFMU7?g_st=ac" target="_blank" class="map-card-link">
+        <div class="map-card">
+          <div class="map-pin-wrap">
+            <span class="map-pin-icon">📍</span>
+            <div class="map-pin-shadow"></div>
+          </div>
+          <div class="map-venue-name">Ponnapakavundar<br>Thirumana Mandapam</div>
+          <div class="map-venue-tamil">பொன்னபகவுண்டர் திருமண மண்டபம்</div>
+          <div class="map-divider"></div>
+          <div class="map-location">Eriyur · Tamil Nadu</div>
+          <div class="map-open-btn">Open in Google Maps ↗</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ══ COUNTDOWN ══ -->
+<div class="countdown-section">
+  <div class="reveal">
+    <span class="section-label">Muhurtham Countdown · முஹூர்தம்</span>
+    <h2 class="section-title">நேரம் எண்ணுகிறோம்</h2>
+    <div class="countdown-grid">
+      <div class="count-unit"><span class="count-num" id="c-days">00</span><span class="count-label">Days · நாட்கள்</span></div>
+      <div class="count-unit"><span class="count-num" id="c-hours">00</span><span class="count-label">Hours · மணி</span></div>
+      <div class="count-unit"><span class="count-num" id="c-mins">00</span><span class="count-label">Minutes · நிமிடம்</span></div>
+      <div class="count-unit"><span class="count-num" id="c-secs">00</span><span class="count-label">Seconds · விநாடி</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ FAMILY ══ -->
+<div class="family-section">
+  <div class="family-inner">
+    <div class="section-head reveal">
+      <span class="section-label">Blessed by Two Families</span>
+      <h2 class="section-title">Bride &amp; Groom</h2>
+      <p class="section-title-tamil">மணமகள் & மணமகன்</p>
+      <div class="gold-rule"><div class="gr-line"></div><div class="gr-diamond"></div><div class="gr-line"></div></div>
+    </div>
+    <div class="family-grid">
+      <div class="family-card bride reveal-left">
+        <span class="role-tag">மணமகன் · Groom</span>
+        <div class="person-name">Vijayaragavan</div>
+        <span class="person-tamil">விஜயராகவன்</span>
+        <span class="parents-label">Son of</span>
+        <div class="parents-names">Mr. M. Rajikannu (Late)<br>&amp; Mrs. R. Vijaya</div>
+      </div>
+      <div class="family-card groom reveal-right">
+        <span class="role-tag">மணமகள் · Bride</span>
+        <div class="person-name">Abinayasri</div>
+        <span class="person-tamil">அபிநயாஸ்ரீ</span>
+        <span class="parents-label">Daughter of</span>
+        <div class="parents-names">Mr. A. Ramesh<br>&amp; Mrs. R. Pushpa</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="kolam-divider"><span>🌺 &nbsp; ✦ &nbsp; 🌺 &nbsp; ✦ &nbsp; 🌺 &nbsp; ✦ &nbsp; 🌺 &nbsp; ✦ &nbsp; 🌺</span></div>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <span class="footer-om">🕉</span>
+  <div class="footer-names">Vijayaragavan &amp; Abinayasri</div>
+  <div class="footer-tamil">விஜயராகவன் &amp; அபிநயாஸ்ரீ திருமண விழா</div>
+  <div class="footer-date">May 29, 2026 · Ponnapakavundar Thirumana Mandapam · Eriyur</div>
+  <div class="footer-flowers">🌺 ✦ 🌺</div>
+  <div class="footer-bottom">பெரியோர் ஆசியுடன் · With the blessings of God and elders · திருமண வாழ்த்துக்கள்</div>
+</footer>
+
+<div class="kolam-bar"></div>
+
+<script>
+  /* PETALS */
+  const emojis = ['🌸','🌺','🌼','🪷','✿'];
+  const canvas = document.getElementById('petals');
+  function spawnPetal() {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    p.style.cssText = `left:${Math.random()*100}%;font-size:${14+Math.random()*14}px;animation-duration:${8+Math.random()*8}s;animation-delay:${Math.random()*4}s;`;
+    canvas.appendChild(p);
+    setTimeout(() => p.remove(), 18000);
+  }
+  for (let i = 0; i < 12; i++) setTimeout(spawnPetal, i * 500);
+  setInterval(spawnPetal, 2000);
+
+  /* COUNTDOWN */
+  const prev = {days:'',hours:'',mins:'',secs:''};
+  function tick() {
+    const diff = new Date('2026-05-29T09:00:00') - new Date();
+    if (diff <= 0) { ['c-days','c-hours','c-mins','c-secs'].forEach(id => document.getElementById(id).textContent='00'); return; }
+    const v = {
+      days:  String(Math.floor(diff/86400000)).padStart(2,'0'),
+      hours: String(Math.floor(diff%86400000/3600000)).padStart(2,'0'),
+      mins:  String(Math.floor(diff%3600000/60000)).padStart(2,'0'),
+      secs:  String(Math.floor(diff%60000/1000)).padStart(2,'0'),
+    };
+    Object.keys(v).forEach(k => {
+      if (v[k] !== prev[k]) {
+        const el = document.getElementById('c-'+k);
+        el.textContent = v[k];
+        el.classList.remove('flip');
+        void el.offsetWidth;
+        el.classList.add('flip');
+        prev[k] = v[k];
+      }
+    });
+  }
+  tick(); setInterval(tick, 1000);
+
+  /* SCROLL REVEAL */
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }});
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal,.reveal-left,.reveal-right,.stagger').forEach(el => obs.observe(el));
+
+  /* PARALLAX */
+  window.addEventListener('scroll', () => {
+    document.querySelector('.hero').style.backgroundPositionY = window.scrollY * 0.35 + 'px';
+  }, { passive: true });
+</script>
+</body>
+</html>
